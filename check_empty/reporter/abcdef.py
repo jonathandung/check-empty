@@ -1,4 +1,4 @@
-"""Abstract base classes definitions ("abcdef") for reporters."""
+"""Abstract base classes definitions for reporters."""
 
 from __future__ import annotations
 

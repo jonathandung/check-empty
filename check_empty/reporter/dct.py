@@ -56,23 +56,24 @@ class DictReporter(ReporterABC):
             """Redirect the output of the reporter for the next check.
 
             Args:
-                out: the output mapping to redirect to.
+              out: the output mapping to redirect to.
 
             Returns:
-                The previous output mapping, or ``None`` if no redirection is in effect.
+              The previous output mapping, or ``None`` if no redirection is in effect.
             """
 
     def __init__(self, keys: Iterable[str | None] | None = None):
         """Initialize the reporter.
 
         Args:
-            keys: a 13-tuple of strings or ``None`` to use as the keys in the
-              output mapping. The order corresponds to the arguments of :meth:`report`.
+          keys:
+            A 13-tuple of strings or ``None`` to use as the keys in the output mapping.
+            The order corresponds to the arguments of :meth:`report`.
 
         Raises:
             IncorrectKeynamesLength: if ``keys`` is not of length 13.
-            IncorrectKeynamesType: if ``keys`` is not iterable, or any of its
-              elements is not a string or ``None``.
+            IncorrectKeynamesType:
+              if ``keys`` is not iterable, or any of its elements is of the wrong type.
         """
         if keys is None:
             return
@@ -104,7 +105,7 @@ class DictReporter(ReporterABC):
         """Return the output mapping to use if none is set.
 
         Raises:
-            NoOutputMapping: if the default implementation is used.
+          NoOutputMapping: if the default implementation is used.
         """
         raise _.NoOutputMapping(self)
 

@@ -34,11 +34,7 @@ class Handler:
     f: Callable[[OSError], object]
     """The function to call on the I/O error being handled."""
     j: Callable[[str], object]
-    """The function to call when handling the case where the file is missing.
-
-    Should take the path to the file or a string encapsulating the validity of the file
-    descriptor as the only argument.
-    """
+    """The function to call when handling the case where the file is missing."""
     v: str | None
     """The cached value of :attr:`e`."""
 
@@ -75,11 +71,17 @@ class Handler:
         t: type[BaseException] | None,
         v: BaseException | None,
         _: TracebackType | None,
+        /,
     ) -> bool:
         """Exit the handler context.
 
+        Args:
+          t: The exception type if an exception occurred; ``None`` otherwise.
+          v: The exception if any.
+          _: The traceback.
+
         Returns:
-            Whether there was an exception that is to be suppressed.
+          Whether there was an exception that is to be suppressed.
         """
         if t is None or not isinstance(v, OSError):
             return False
@@ -106,19 +108,23 @@ def check(
     take values of ``None`` otherwise.
 
     Args:
-        files: an iterable of file descriptors or paths representing the files and
-          directories to check; directory descriptors (\*nix) are not supported.
-        clear: if ``True``, clear the contents of non-empty files; directories, notably,
-          are not purged, but all files within should become empty.
-        may_not_exist: if ``True``, do not treat absent files or directories as errors.
-        verbosity: how much detail the program should print to stdout.
-        recurse_into: a bitwise or of flags indicating which types of archives to
-          recurse into; by default, all archives are treated as regular files.
-        reporter: The reporter to use for reporting the results. All output of this
-          function is produced by the reporter.
+      files:
+        an iterable of file descriptors or paths representing the files and
+        directories to check; directory descriptors (\*nix) are not supported.
+      clear:
+        if ``True``, clear the contents of non-empty files; directories, notably,
+        are not purged, but all files within should become empty.
+      may_not_exist: if ``True``, do not treat absent files or directories as errors.
+      verbosity: how much detail the program should print to stdout.
+      recurse_into:
+        a bitwise or of flags indicating which types of archives to
+        recurse into; by default, all archives are treated as regular files.
+      reporter:
+        The reporter to use for reporting the results. All output of this
+        function is produced by the reporter.
 
     Returns:
-        The integer exit code calculated by the reporter.
+      The integer exit code calculated by the reporter.
 
     """
     from contextlib import suppress

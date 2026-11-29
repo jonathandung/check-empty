@@ -30,7 +30,7 @@ class ReporterError(Exception):
         """Initialize the exception.
 
         Args:
-            reporter: the reporter in question.
+          reporter: the reporter in question.
         """
         super().__init__(self.message)
         self.reporter = reporter

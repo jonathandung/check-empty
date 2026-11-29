@@ -40,12 +40,21 @@ if TYPE_CHECKING:
 
 
 def clear_file_in_zip(z: zipfile.ZipFile, i: zipfile.ZipInfo) -> None:
-    """Clear the contents of a file in a .zip archive."""
+    """Clear the contents of a file in a .zip archive.
+
+    Args:
+      z: The :class:`zipfile.ZipFile` representing the archive.
+      i: The information of the file whose contents are to be cleared.
+    """
     z.writestr(i, b'')
 
 
 def purge_7z(z: py7zr.SevenZipFile) -> None:
-    """Clear the contents of each file in a .7z archive."""
+    """Clear the contents of each file in a .7z archive.
+
+    Args:
+      z: The :class:`py7zr.SevenZipFile` representing the archive.
+    """
     x = z.filename
     if x is None:
         raise NotImplementedError
@@ -56,7 +65,11 @@ def purge_7z(z: py7zr.SevenZipFile) -> None:
 
 
 def purge_tar(t: tarfile.TarFile) -> None:
-    """Clear the contents of each file in a .tar archive."""
+    """Clear the contents of each file in a .tar archive.
+
+    Args:
+      t: The :class:`tarfile.TarFile` representing the archive.
+    """
     x = t.name
     if x is None:
         raise NotImplementedError
@@ -75,7 +88,12 @@ def purge_tar(t: tarfile.TarFile) -> None:
 
 
 def purge_ar(a: Archive, g: int) -> None:
-    """Clear the contents of each file in a .a, .ar or .lib archive."""
+    """Clear the contents of each file in a .a, .ar or .lib archive.
+
+    Args:
+      a: The :class:`!arpy.Archive` representing the archive.
+      g: :const:`!arpy.HEADER_GNU`.
+    """
     a.read_all_headers()
     i, n = a.headers, a.file.name
     a.close()

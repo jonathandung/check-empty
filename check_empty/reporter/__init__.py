@@ -23,8 +23,9 @@ class Reporter(abcdef.ReporterABC):
             """Temporarily redirect the output of the reporter for one check.
 
             Args:
-                out: the output stream to redirect to. If ``None``, the reporter will
-                  write to :data:`sys.stdout`.
+              out:
+                The output stream to redirect to. If ``None``, the reporter will
+                write to :data:`sys.stdout`.
 
             Returns:
                 The previous output stream, or ``None`` if no redirection is in effect.

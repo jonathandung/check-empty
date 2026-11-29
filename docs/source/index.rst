@@ -13,8 +13,7 @@ check-empty
   :caption: Links
   :hidden:
 
-  check-empty @ PyPI <https://pypi.org/project/check-empty>
-  check-empty @ GitHub <https://github.com/jonathandung/check-empty>
+  GitHub repository <https://github.com/jonathandung/check-empty>
   GitHub Actions marketplace <https://github.com/marketplace/actions/check-empty-files>
   GitHub Pages <https://jonathandung.github.io/check-empty>
   Issue tracker <https://github.com/jonathandung/check-empty/issues>

@@ -29,6 +29,9 @@ rar = ["rarfile==4.5"]
 [project.scripts]
 check-empty = "check_empty.__main__:main"
 
+[tool.esbonio.sphinx]
+pythonCommand = "${venv:.venv}"
+
 [tool.ruff]
 required-version = ">=0.17.6"
 target-version = "py311"
