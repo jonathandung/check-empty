@@ -10,7 +10,7 @@ from __future__ import annotations
 from check_empty import constants, reporter
 
 __all__ = ('Handler', 'check', 'default_reporter')
-__version__ = '4.1.2'
+__version__ = '4.1.3'
 """The version of the package."""
 default_reporter: reporter.Reporter = reporter.Reporter()
 """The default reporter used by :func:`check`."""

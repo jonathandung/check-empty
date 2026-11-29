@@ -6,7 +6,11 @@ This project has used [Semantic Versioning](https://semver.org) starting from v2
 
 ## [4.1]
 
-## [4.1.2] - 2026-11-21; latest
+## [4.1.3] - 2026-11-29; latest
+
+Improved docstrings; esbonio integration.
+
+## [4.1.2] - 2026-11-21
 
 Updates.
 
