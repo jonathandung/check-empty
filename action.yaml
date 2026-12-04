@@ -35,10 +35,9 @@ inputs:
     description: Whether to allow the workflow to continue if any file is absent
     default: <default>
   pr-assignees:
-    description: |
-      A comma- or newline-delimited list of GitHub usernames to assign to the PR.
+    description: A comma- or newline-separated list of users to assign to the PR.
   pr-base:
-    description: The pull request base branch.
+    description: The base branch of the pull request.
     default: ${{github.ref_name}}
   pr-delete-branch:
     description: Whether to delete the branch after the PR is merged.
@@ -46,8 +45,7 @@ inputs:
   pr-labels:
     description: A comma- or newline-delimited list of labels to apply to the PR.
   pr-reviewers:
-    description: |
-      A comma- or newline-delimited list of GitHub usernames to request review from.
+    description: A comma- or newline-delimited list of users to request review from.
   pr-sign-commits:
     description: Whether to sign the commit.
     default: 'true'
@@ -56,8 +54,8 @@ inputs:
     default: 'true'
   pr-title:
     description: |
-      The title of the pull request to create if clear is true and some files are
-      populated
+      The title of the pull request to create if the clear input is true and some files
+      are populated.
     default: '[check-empty] clear empty files'
   push-to-fork:
     description: |
@@ -81,46 +79,46 @@ outputs:
   io_errors:
     description: |
       A base64-encoded JSON string parsing to an array of I/O error messages
-      encountered while making stat calls, checking file headers or writing to files in
+      encountered when making stat calls, checking file headers or writing to files in
       the process of checking and clearing files.
     value: ${{steps.s.outputs.w}}
   recursed_into:
     description: |
       A base64-encoded JSON string parsing to an array of paths to directories that
-      were recursed into
+      were recursed into.
     value: ${{steps.s.outputs.a}}
   empty_files:
     description: |
       A base64-encoded JSON string parsing to an array of paths to files that were
-      found to be empty
+      found to be empty.
     value: ${{steps.s.outputs.b}}
   non_empty_files:
     description: |
       A base64-encoded JSON string parsing to an object mapping paths to non-empty
-      files to each of their sizes in bytes
+      files to each of their sizes in bytes.
     value: ${{steps.s.outputs.r}}
   num_not_found:
-    description: The number of files that were not found
+    description: The number of files that were not found.
     value: ${{steps.s.outputs.x}}
   num_non_empty:
-    description: The number of files that were found not to be empty
+    description: The number of files that were found not to be empty.
     value: ${{steps.s.outputs.y}}
   num_io_errors:
-    description: The number of I/O errors encountered
+    description: The number of I/O errors encountered.
     value: ${{steps.s.outputs.d}}
   num_empty:
-    description: The number of files that were found to be empty
+    description: The number of files that were found to be empty.
     value: ${{steps.s.outputs.p}}
   num_files:
-    description: The total number of files checked
+    description: The total number of files checked.
     value: ${{steps.s.outputs.n}}
   total_size:
-    description: The total size in bytes of all files checked
+    description: The total size in bytes of all files checked.
     value: ${{steps.s.outputs.t}}
   pr:
     description: |
       Whether a pull request was created (i.e. there were non-empty files and clear was
-      true, and the program succeeded)
+      true, and the program succeeded).
     value: ${{steps.s.outputs.l}}
 runs:
   using: composite
@@ -142,9 +140,7 @@ runs:
     with:
       assignees: ${{inputs.pr-assignees}}
       base: ${{inputs.pr-base}}
-      body: |
-        Automated changes by
-        [check-empty](https://github.com/jonathandung/check-empty).
+      body: Automated changes by [check-empty](https://github.com/jonathandung/check-empty).
       branch: check-empty/${{github.run_id}}
       delete-branch: ${{inputs.pr-delete-branch}}
       labels: ${{inputs.pr-labels}}

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """GitHub Actions logic."""
 
 from __future__ import annotations
@@ -104,4 +103,4 @@ r = check_empty.check(
 )
 if d['clear']:
     r &= 12
-check_empty.__main__._p.exit(r)  # ruff: ignore[private-member-access]
+raise SystemExit(r)

@@ -9,12 +9,7 @@ written in Python.
 
 Makes sure selected files, even within directories, are empty according to as little
 filesystem stat calls as possible, and clears them effectively with minimal I/O if
-specified.
-
-## Prerequisites
-
-Supports every Python 3.11+ runtime. There are no other requirements unless you want to
-check if files in certain types of archives are empty.
+specified. Python 3.11+ required.
 
 ## Quickstart
 
@@ -46,7 +41,7 @@ uv pip install check-empty # if you want to import check_empty for programmatic 
 pip install check-empty # pip
 ```
 
-Show the help with:
+Show help with:
 
 ```bash
 check-empty --help # or check-empty -?
@@ -165,27 +160,26 @@ descriptions.
 
 ## Notes
 
-1. If your file name starts with a hyphen, use a command of the form
-`check-empty -- -this_is_actually_a_file.txt` to avoid having the filename
-misinterpreted as a flag.
+1. If your file name starts with a hyphen, use double hyphens, as in
+   `check-empty -- -file.txt`, to avoid having the filename misinterpreted as a flag.
 2. Forward slashes can be used even on Windows, so there is no need to escape anything.
 3. Glob patterns are supported on \*nix only. If on Windows, use a shell like Git Bash.
 4. To pass an
-[argfile](https://docs.python.org/3/library/argparse.html#fromfile-prefix-chars), use
-the `@` prefix, and escape files whose names actually start with `@` using the
-double-hyphen syntax.
+   [argfile](https://docs.python.org/3/library/argparse.html#fromfile-prefix-chars),
+   use the `@` prefix, and escape files whose names actually start with `@` using the
+   double-hyphen syntax.
 5. It may be unintuitive that a directory or archive being "empty" means all its files
-are empty, but this project explicitly targets files, since version control systems
-track files rather than directories.
+   are empty, but most version control systems track files rather than directories, and
+   this project explicitly targets files.
 6. The program can recurse into some archives if specified, but it requires certain
-libraries to be installed to do so for certain formats. .7z (corresponding to the `7z`
-extra) needs `py7zr`, .rar (the `rar` extra) needs `rarfile`, .lha / .lzh (the `lzh`
-extra) needs `lhafile`, .a / .ar / .lib (the `ar` extra) needs `arpy`, .ace (the `ace`
-extra) needs `acefile`. These may also slow down the checking significantly for large
-directories, since magic numbers must be read for every file and the I/O overhead
-accumulates. All the above extras are included in the `all` extra.
+   libraries to be installed to do so for certain formats. .7z (corresponding to the
+   `7z` extra) needs `py7zr`, .rar (the `rar` extra) needs `rarfile`, .lha / .lzh (the
+   `lzh` extra) needs `lhafile`, .a / .ar / .lib (the `ar` extra) needs `arpy`, .ace (
+   the `ace` extra) needs `acefile`. These may also slow down the checking
+   significantly for large directories. All the libraries above are included in the
+   `all` extra.
 7. Keep weird characters in your filenames to a minimum. They may become a problem in
-GitHub Actions usage.
+   GitHub Actions usage.
 
 ## Additional links
 
