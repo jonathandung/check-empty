@@ -58,7 +58,7 @@ class Handler:
             ...
 
     @property
-    def e(self, s: str = 'invalid fd (negative): %d', t: str = 'fd: %d') -> str:
+    def e(self, s: str = 'invalid fd (negative): %d', t: str = 'fd: %d') -> str:  # ruff: ignore[property-with-parameters]
         """The file path itself, or the file descriptor coerced to a string."""
         r = self.v
         if r is None:

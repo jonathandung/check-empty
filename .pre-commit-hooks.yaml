@@ -1,9 +1,6 @@
 - id: check-empty
   name: check that specific files are empty
-  description: |
-    This hook enforces the emptiness of certain selected marker files. Directories are
-    automatically navigated into and each file within scanned similarly if passed.
-    Refer to action.yaml for usage.
+  description: This hook enforces the emptiness of selected files. Refer to action.yaml for usage.
   entry: check-empty
   language: python
   require_serial: true

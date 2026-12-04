@@ -15,7 +15,6 @@ __all__ = (
     'purge_ar',
     'purge_tar',
 )
-_ = __import__('io').BytesIO()
 AR_FS: Final = b'%-16b0           0     0     100644  %-10d`\n%b'
 """A C-style format string used to create file headers and bodies in ar archives."""
 AR_MAG: Final = b'!<arch>\n'
@@ -49,7 +48,7 @@ def clear_file_in_zip(z: zipfile.ZipFile, i: zipfile.ZipInfo) -> None:
     z.writestr(i, b'')
 
 
-def purge_7z(z: py7zr.SevenZipFile) -> None:
+def purge_7z(z: py7zr.SevenZipFile, _=__import__('io').BytesIO()) -> None:  # ruff: ignore[function-call-in-default-argument, missing-type-function-argument]
     """Clear the contents of each file in a .7z archive.
 
     Args:

@@ -61,7 +61,7 @@ combine-as-imports = true
 [tool.ruff.lint.per-file-ignores]
 "action.py" = ["D", "missing-type-args"]
 "!check_empty/__init__.py" = ["missing-copyright-notice"]
-"check_empty/__init__.py" = ["PLR"]
+"check_empty/__init__.py" = ["PLR09", "magic-value-comparison"]
 "check_empty/__main__.py" = ["missing-return-type-private-function"]
 "docs/source/conf.py" = ["implicit-namespace-package"]
 "test_check_empty.py" = ["ANN", "D"]
