@@ -49,7 +49,7 @@ check-empty --help # or check-empty -?
 
 ## Usage
 
-All the snippets below are equivalent, assuming globstar is on.
+All the snippets below are equivalent with globstar on.
 
 Run the CLI:
 
@@ -65,10 +65,9 @@ import glob
 
 a = ['src/mylib/py.typed', 'docs/.nojekyll', 'static/.gitkeep', 'some_dir']
 a.extend(glob.iglob('**/*.lock', recursive=True))
-# build a list of paths to files or directories by manual globbing
 check(a, verbosity=1)
-# default verbosity is 2
-# in the command line, each -Q decreases it by 1 and each -V increases it by 1
+# default verbosity is 2; each -Q decreases it by 1 and each -V increases it by 1 in
+# the command line
 ```
 
 As a pre-commit hook:

@@ -1,4 +1,4 @@
-import unittest
+import unittest as ut
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -7,7 +7,7 @@ import check_empty as c
 from check_empty.__main__ import _p, main  # ruff: ignore[import-private-name]
 
 
-class TestModule(unittest.TestCase):
+class TestModule(ut.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._dir = d = __import__('tempfile').mkdtemp()
@@ -72,4 +72,4 @@ class TestModule(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    ut.main()

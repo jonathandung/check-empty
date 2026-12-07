@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.13.10"]
+requires = ["uv_build>=0.13.13"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -88,7 +88,7 @@ missing-override-decorator = "ignore"
 
 [tool.uv]
 preview = true
-required-version = ">=0.13.10"
+required-version = ">=0.13.13"
 
 [tool.uv.build-backend]
 module-name = "check_empty"
