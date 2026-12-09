@@ -6,20 +6,23 @@ import os
 from tempfile import NamedTemporaryFile as h
 
 __all__ = (
+    'AR_BSD',
     'AR_FS',
     'AR_MAG',
-    'AR_NAME_SIZE',
+    'AR_NAME_MAX',
     'AR_SKIP',
     'clear_file_in_zip',
     'purge_7z',
     'purge_ar',
     'purge_tar',
 )
+AR_BSD: Final = b'#1/%d'
+"""Used to write the BSD long filename table."""
 AR_FS: Final = b'%-16b0           0     0     100644  %-10d`\n%b'
-"""A C-style format string used to create file headers and bodies in ar archives."""
+"""Used to create file headers and bodies in ar archives."""
 AR_MAG: Final = b'!<arch>\n'
-"""The magic number for ar archives."""
-AR_NAME_SIZE: Final = 16
+"""ar archive magic number."""
+AR_NAME_MAX: Final = 16
 """The maximum length of a file name in an ar archive before special handling."""
 AR_SKIP: Final[
     frozenset[
@@ -39,7 +42,7 @@ if TYPE_CHECKING:
 
 
 def clear_file_in_zip(z: zipfile.ZipFile, i: zipfile.ZipInfo) -> None:
-    """Clear the contents of a file in a .zip archive.
+    """Clear the contents of a file in an open .zip archive.
 
     Args:
       z: The :class:`zipfile.ZipFile` representing the archive.
@@ -49,7 +52,7 @@ def clear_file_in_zip(z: zipfile.ZipFile, i: zipfile.ZipInfo) -> None:
 
 
 def purge_7z(z: py7zr.SevenZipFile, _=__import__('io').BytesIO()) -> None:  # ruff: ignore[function-call-in-default-argument, missing-type-function-argument]
-    """Clear the contents of each file in a .7z archive.
+    """Clear the contents of each file in an open .7z archive.
 
     Args:
       z: The :class:`py7zr.SevenZipFile` representing the archive.
@@ -57,14 +60,13 @@ def purge_7z(z: py7zr.SevenZipFile, _=__import__('io').BytesIO()) -> None:  # ru
     x = z.filename
     if x is None:
         raise NotImplementedError
-    y = z.namelist()
     with __import__('py7zr').SevenZipFile(x, 'w') as a:
-        for n in y:
+        for n in z.namelist():
             a.writef(_, n)
 
 
 def purge_tar(t: tarfile.TarFile) -> None:
-    """Clear the contents of each file in a .tar archive.
+    """Clear the contents of each file in an open .tar archive and close it.
 
     Args:
       t: The :class:`tarfile.TarFile` representing the archive.
@@ -86,12 +88,11 @@ def purge_tar(t: tarfile.TarFile) -> None:
     os.replace(p.name, x)
 
 
-def purge_ar(a: Archive, g: int) -> None:
+def purge_ar(a: Archive) -> None:
     """Clear the contents of each file in a .a, .ar or .lib archive.
 
     Args:
       a: The :class:`!arpy.Archive` representing the archive.
-      g: :const:`!arpy.HEADER_GNU`.
     """
     a.read_all_headers()
     i, n = a.headers, a.file.name
@@ -106,7 +107,7 @@ def purge_ar(a: Archive, g: int) -> None:
         q = __import__('itertools').filterfalse(
             AR_SKIP.__contains__, map(__import__('operator').attrgetter('name'), i)
         )
-        __gnu(tuple(q), w) if i[0].type == g else __bsd(q, w)
+        __gnu(tuple(q), w) if i[0].type == 2 else __bsd(q, w)
     os.replace(f.name, n)
 
 
@@ -114,20 +115,20 @@ def __bsd(q: Iterable[bytes], w: Callable[[bytes], int]) -> None:
     """Clear the contents of each file in a BSD .a, .ar or .lib archive."""
     for m in q:
         x = len(m)
-        b = b' ' in m or x > AR_NAME_SIZE
-        w(AR_FS % (b'#1/%d' % x if b else m, x, m if b else b''))
+        w(AR_FS % ((AR_BSD % x, x, m) if b' ' in m or x > AR_NAME_MAX else (m, x, b'')))
 
 
-def __gnu(q: tuple[bytes, ...], w: Callable[[bytes], int]) -> None:
+# ruff: ignore[function-call-in-default-argument, missing-type-function-argument]
+def __gnu(q: tuple[bytes, ...], w: Callable[[bytes], int], _=bytearray(1).join) -> None:
     """Clear the contents of each file in a GNU .a, .ar or .lib archive."""
     c, d = 0, {}
     for m in q:
         x = len(m)
-        if b' ' in m or x >= AR_NAME_SIZE:
+        if b' ' in m or x >= AR_NAME_MAX:
             d[m] = c
             c += x + 1
     if d:
-        t = bytearray(1).join(d)
+        t = _(d)
         t.append(0)
         x = len(t)
         w(AR_FS % (b'//', x, t))

@@ -509,7 +509,7 @@ wheels = [
 
 [[package]]
 name = "check-empty"
-version = "4.1.3"
+version = "4.2.0"
 source = { editable = "." }
 
 [package.optional-dependencies]

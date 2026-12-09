@@ -76,7 +76,7 @@ class Reporter(abcdef.ReporterABC):
             q(f'\n{d} I/O error{"s" if d > 1 else ""} encountered')
         if b is not None:
             q('\nEmpty: '.join(b))
-        if v > 2:  # ruff: ignore[magic-value-comparison]
+        if v > 2:
             q(f'\n{p or "No"} empty file{"" if p == 1 else "s"}')
         if y:
             if r is not None:

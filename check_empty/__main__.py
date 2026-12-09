@@ -63,11 +63,10 @@ def main(argv: Iterable[str] | None = None) -> int:
         n = _p.parse_args(argv)
     except SystemExit as e:
         return e.code  # ty: ignore[invalid-explicit-return]
-    o = n.out
+    o, m = n.out, c.constants
     if o is not None:
         # ruff: ignore[open-file-with-context-handler]
         c.default_reporter.to(open(o, 'w', encoding='utf-8'))
-    m = c.constants
     r = m.RecurseInto
     return c.check(
         n.filenames,

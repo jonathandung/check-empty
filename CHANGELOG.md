@@ -4,9 +4,15 @@ All notable changes to this project are and will be documented in this file.
 
 This project has used [Semantic Versioning](https://semver.org) starting from v2.0.0.
 
+## [4.2]
+
+## [4.2.0] - 2026-12-09; latest
+
+Added the `globs` argument to `check()`.
+
 ## [4.1]
 
-## [4.1.3] - 2026-11-29; latest
+## [4.1.3] - 2026-11-29
 
 Improved docstrings; esbonio integration.
 

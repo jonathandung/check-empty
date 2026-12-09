@@ -1,4 +1,4 @@
-# [check-empty](https://pypi.org/project/check-empty/4.1.3)
+# [check-empty](https://pypi.org/project/check-empty/4.2.0)
 
 [![#StandWithPalestine](https://raw.githubusercontent.com/TheBSD/StandWithPalestine/main/badges/StandWithPalestine.svg)](https://github.com/TheBSD/StandWithPalestine/blob/main/docs/README.md)
 
@@ -61,13 +61,12 @@ In Python:
 
 ```py
 from check_empty import check
-import glob
 
-a = ['src/mylib/py.typed', 'docs/.nojekyll', 'static/.gitkeep', 'some_dir']
-a.extend(glob.iglob('**/*.lock', recursive=True))
-check(a, verbosity=1)
-# default verbosity is 2; each -Q decreases it by 1 and each -V increases it by 1 in
-# the command line
+check(
+    ['src/mylib/py.typed', 'docs/.nojekyll', 'static/.gitkeep', 'some_dir'],  # files
+    ['**/*.lock'],  # glob patterns
+    verbosity=1,  # amount of output
+)  # default verbosity is 2; each -Q decreases it by 1 and each -V increases it by 1
 ```
 
 As a pre-commit hook:
@@ -76,7 +75,7 @@ As a pre-commit hook:
 # .pre-commit-config.yaml
 repos:
 - repo: https://github.com/jonathandung/check-empty
-  rev: v4.1.3 # repository version
+  rev: v4.2.0 # repository version
   hooks:
   - id: check-empty # the hook
     args: # example list of arguments
@@ -92,7 +91,7 @@ equivalent in `prek.toml` format:
 ```toml
 [[repos]]
 repo = "https://github.com/jonathandung/check-empty"
-rev = "v4.1.3"
+rev = "v4.2.0"
 
 [[repos.hooks]]
 id = "check-empty"
@@ -116,7 +115,7 @@ or (TOML 1.1+):
 # using multiline inline tables
 [[repos]]
 repo = "https://github.com/jonathandung/check-empty"
-rev = "v4.1.3"
+rev = "v4.2.0"
 hooks = [{
   id = "check-empty",
   args = ["-Q"],
@@ -136,7 +135,7 @@ As a GitHub Actions workflow step:
 
 ```yaml
 steps:
-- uses: jonathandung/check-empty@v4.1.3 # the latest version on the GitHub Actions
+- uses: jonathandung/check-empty@v4.2.0 # the latest version on the GitHub Actions
   # marketplace; this step will fail and subsequent jobs will not run if any file is
   # not empty
   with:
@@ -159,17 +158,16 @@ descriptions.
 
 ## Notes
 
-1. If your file name starts with a hyphen, use double hyphens, as in
-   `check-empty -- -file.txt`, to avoid having the filename misinterpreted as a flag.
+1. If your file name starts with a hyphen, such as `-file.txt`, use two hyphens as a
+   delimiter, as in `check-empty -- -file.txt`.
 2. Forward slashes can be used even on Windows, so there is no need to escape anything.
 3. Glob patterns are supported on \*nix only. If on Windows, use a shell like Git Bash.
 4. To pass an
    [argfile](https://docs.python.org/3/library/argparse.html#fromfile-prefix-chars),
    use the `@` prefix, and escape files whose names actually start with `@` using the
    double-hyphen syntax.
-5. It may be unintuitive that a directory or archive being "empty" means all its files
-   are empty, but most version control systems track files rather than directories, and
-   this project explicitly targets files.
+5. In the context of this tool, a directory or archive being "empty" means all files
+   within are empty.
 6. The program can recurse into some archives if specified, but it requires certain
    libraries to be installed to do so for certain formats. .7z (corresponding to the
    `7z` extra) needs `py7zr`, .rar (the `rar` extra) needs `rarfile`, .lha / .lzh (the
@@ -177,8 +175,6 @@ descriptions.
    the `ace` extra) needs `acefile`. These may also slow down the checking
    significantly for large directories. All the libraries above are included in the
    `all` extra.
-7. Keep weird characters in your filenames to a minimum. They may become a problem in
-   GitHub Actions usage.
 
 ## Additional links
 
@@ -196,14 +192,13 @@ and the
 
 To build the docs locally (needs Python 3.13+ because of Sphinx), install the package
 with the `docs`
-[group](https://packaging.python.org/en/latest/specifications/dependency-groups) using
-a package manager that supports it (e.g. pip 25.1+ or uv 0.4.27+), preferably into a
-virtual environment.
+[group](https://packaging.python.org/en/latest/specifications/dependency-groups),
+preferably into a virtual environment.
 
 Tests are run with:
 
 ```bash
-python -m test_check_empty
+python -m unittest
 ```
 
 at the project root.

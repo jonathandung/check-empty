@@ -10,7 +10,7 @@ from __future__ import annotations
 from check_empty import constants, reporter
 
 __all__ = ('Handler', 'check', 'default_reporter')
-__version__ = '4.1.3'
+__version__ = '4.2.0'
 """The version of the package."""
 default_reporter: reporter.Reporter = reporter.Reporter()
 """The default reporter used by :func:`check`."""
@@ -92,6 +92,7 @@ class Handler:
 
 def check(
     files: Iterable[FileDescriptorOrPath],
+    globs: Iterable[bytes | str] = (),
     *,
     clear: bool = False,
     may_not_exist: bool = False,
@@ -111,6 +112,9 @@ def check(
       files:
         an iterable of file descriptors or paths representing the files and
         directories to check; directory descriptors (\*nix) are not supported.
+      globs:
+        an iterable of :class:`bytes` or :class:`str` glob patterns to match files to
+        check.
       clear:
         if ``True``, clear the contents of non-empty files; directories, notably,
         are not purged, but all files within should become empty.
@@ -128,9 +132,13 @@ def check(
 
     """
     from contextlib import suppress
+    from glob import iglob
     from os import fsdecode, scandir, stat
 
     files = list(files)
+    e = files.extend
+    for i in globs:
+        e(iglob(i, recursive=True))  # ty: ignore[invalid-argument-type]
     if not files:
         return 0
     k, j, t, n, o = [0] * 5, [], 0, len(files), files.pop
@@ -251,7 +259,7 @@ def check(
                 a, s = q = r.name, r.size
                 e()
             if clear:
-                av.purge_ar(d, ar.HEADER_GNU)
+                av.purge_ar(d)
         elif ac and v(ac.open, ac.AceError):
             aa(a)
             for r in filter(ac.AceMember.is_reg, d):

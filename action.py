@@ -8,7 +8,6 @@ if __name__ != '__main__':
 
 import os
 from base64 import b64encode
-from itertools import chain
 
 import check_empty.__main__
 
@@ -85,17 +84,8 @@ l=%d
 d, x = {k: _(k) for k in ('clear', 'may_not_exist')}, R()
 x.to(E['GITHUB_OUTPUT'])
 r = check_empty.check(
-    chain(
-        E['CE_FILENAMES'].split('\n'),
-        chain.from_iterable(
-            map(
-                __import__('functools').partial(
-                    __import__('glob').iglob, recursive=True
-                ),
-                E['CE_GLOBS'].split('\n'),
-            )
-        ),
-    ),
+    E['CE_FILENAMES'].split('\n'),
+    E['CE_GLOBS'].split('\n'),
     **d,
     recurse_into=int(E['CE_RECURSE_INTO'], 0),
     reporter=x,

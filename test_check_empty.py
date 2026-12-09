@@ -70,6 +70,18 @@ class TestModule(ut.TestCase):
         self.assertEqual(c.check({p}, clear=True, verbosity=4), 1)
         self.assertEqual(c.check((p, 'what'), verbosity=3), 4)
 
+    def test_glob(self):
+        b = self._dirp
+        (b / 't1.log').write_bytes(b'')
+        a = b / 'sub' / 't2.log'
+        a.parent.mkdir()
+        a.write_bytes(b'')
+        (b / 'sub' / 't3.log').write_bytes(b'')
+        (b / 't.log').write_bytes(b'')
+        (b / 't4.txt').write_bytes(b'a')
+        (b / 'u5.log').write_bytes(b'b')
+        self.assertEqual(c.check((), (b.resolve().name + '/**/t*.log',)), 0)
+
 
 if __name__ == '__main__':
     ut.main()
