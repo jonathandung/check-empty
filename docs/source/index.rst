@@ -3,6 +3,11 @@ check-empty
 
 **PyPI package name**: `check-empty <https://pypi.org/project/check-empty>`__
 
+Example::
+
+  import check_empty
+  check_empty.check(['data/.nosearch', 'media/.nomedia'])
+
 .. toctree::
   :caption: Contents
 

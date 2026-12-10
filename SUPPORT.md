@@ -76,16 +76,10 @@ If the package is not working, check `sys.path` in your Python installation.
 
 ## Response Times
 
-As fast as I can; that is:
-
 - Bug reports: 3 days
 - Feature requests: Reviewed biweekly
 - Security issues: 1 day
 - General questions: Community-driven
-
-I will try to make a post on the discussions page (e.g. hiatus announcement) and set my
-status to 'On vacation' or similar in case of inactivity such that I cannot fulfil
-these promises or meet other deadlines I set myself.
 
 ## Remarks
 
@@ -102,4 +96,4 @@ Instead:
 - Open discussions or issues, or a pull request if the problem is easily fixable
 - Be patient
 
-Once again, thank you for supporting this small project. Happy programming!
+Once again, thank you for supporting this project. Happy programming!

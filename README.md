@@ -146,9 +146,8 @@ steps:
       static/.gitkeep
       some_dir
     globs: '**/*.lock'
-    # must use single quotes to escape asterisks, which refer to YAML aliases
-    # can also be an array of globs joined into a newline-delimited multiline string,
-    # as in filenames
+    # must use single quotes to escape asterisks in YAML; can also be an array of globs
+    # joined into a newline-delimited multiline string as in filenames
 ```
 
 Also see the GitHub Action
