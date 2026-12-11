@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.13.13"]
+requires = ["uv_build>=0.13.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -33,7 +33,7 @@ check-empty = "check_empty.__main__:main"
 pythonCommand = "${venv:.venv}"
 
 [tool.ruff]
-required-version = ">=0.17.6"
+required-version = ">=0.17.7"
 target-version = "py311"
 
 [tool.ruff.analyze]
@@ -43,7 +43,7 @@ type-checking-imports = false
 quote-style = "single"
 
 [tool.ruff.lint]
-ignore = ["COM", "FBT", "PT", "bad-quotes-inline-string", "builtin-open", "camelcase-imported-as-lowercase", "complex-structure", "error-suffix-on-exception-name", "glob", "import-outside-top-level", "incorrect-blank-line-before-class", "magic-value-comparison", "meta-class-abc-meta", "multi-line-summary-second-line", "non-empty-init-module", "os-replace"]
+ignore = ["COM", "FBT", "PT", "bad-quotes-inline-string", "builtin-open", "camel-case-imported-as-lowercase", "complex-structure", "exception-class-without-error-suffix", "glob", "import-outside-top-level", "incorrect-blank-line-before-class-docstring", "magic-value-comparison", "meta-class-abc-meta", "multiline-docstring-summary-on-first-line", "non-empty-init-module", "os-replace"]
 preview = true
 select = ["ALL"]
 
@@ -59,10 +59,10 @@ mypy-init-return = true
 combine-as-imports = true
 
 [tool.ruff.lint.per-file-ignores]
-"action.py" = ["D", "missing-type-args"]
+"action.py" = ["D", "unannotated-args"]
 "!check_empty/__init__.py" = ["missing-copyright-notice"]
 "check_empty/__init__.py" = ["PLR09", "magic-value-comparison"]
-"check_empty/__main__.py" = ["missing-return-type-private-function"]
+"check_empty/__main__.py" = ["missing-return-annotation-for-private-function"]
 "docs/source/conf.py" = ["implicit-namespace-package"]
 "test_check_empty.py" = ["ANN", "D"]
 
@@ -88,7 +88,7 @@ missing-override-decorator = "ignore"
 
 [tool.uv]
 preview = true
-required-version = ">=0.13.13"
+required-version = ">=0.13.14"
 
 [tool.uv.build-backend]
 module-name = "check_empty"

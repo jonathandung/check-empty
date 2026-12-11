@@ -65,7 +65,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         return e.code  # ty: ignore[invalid-explicit-return]
     o, m = n.out, c.constants
     if o is not None:
-        # ruff: ignore[open-file-with-context-handler]
+        # ruff: ignore[open-file-without-context-manager]
         c.default_reporter.to(open(o, 'w', encoding='utf-8'))
     r = m.RecurseInto
     return c.check(

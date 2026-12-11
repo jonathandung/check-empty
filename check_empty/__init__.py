@@ -100,7 +100,7 @@ def check(
     recurse_into: SupportsIndex = constants.RecurseInto.NONE,
     reporter: reporter.abcdef.ReporterABC = default_reporter,
 ) -> int:
-    # ruff: ignore[docstring-missing-exception]
+    # ruff: ignore[undocumented-raised-exception]
     r"""Check the emptiness of files, recursing into directories if passed.
 
     If using a custom reporter and you want to use all the information that can be
@@ -282,7 +282,7 @@ def check(
     def hb(a: str) -> bool:
         try:
             return an and ha(a)
-        except Exception as e:  # ruff: ignore[blind-except]
+        except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
             i[1](e)
             return True
 

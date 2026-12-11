@@ -88,7 +88,7 @@ class DictReporter(ReporterABC):
     def _(
         self,
         k: Iterable[Any],
-        # ruff: ignore[missing-type-function-argument, function-call-in-default-argument]
+        # ruff: ignore[unannotated-parameter, function-call-in-parameter-default]
         s=__import__('contextlib').suppress(StopIteration),
     ) -> tuple[Any, ...]:
         try:

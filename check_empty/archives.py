@@ -51,7 +51,7 @@ def clear_file_in_zip(z: zipfile.ZipFile, i: zipfile.ZipInfo) -> None:
     z.writestr(i, b'')
 
 
-def purge_7z(z: py7zr.SevenZipFile, _=__import__('io').BytesIO()) -> None:  # ruff: ignore[function-call-in-default-argument, missing-type-function-argument]
+def purge_7z(z: py7zr.SevenZipFile, _=__import__('io').BytesIO()) -> None:  # ruff: ignore[function-call-in-parameter-default, unannotated-parameter]
     """Clear the contents of each file in an open .7z archive.
 
     Args:
@@ -118,7 +118,7 @@ def __bsd(q: Iterable[bytes], w: Callable[[bytes], int]) -> None:
         w(AR_FS % ((AR_BSD % x, x, m) if b' ' in m or x > AR_NAME_MAX else (m, x, b'')))
 
 
-# ruff: ignore[function-call-in-default-argument, missing-type-function-argument]
+# ruff: ignore[function-call-in-parameter-default, unannotated-parameter]
 def __gnu(q: tuple[bytes, ...], w: Callable[[bytes], int], _=bytearray(1).join) -> None:
     """Clear the contents of each file in a GNU .a, .ar or .lib archive."""
     c, d = 0, {}
@@ -136,7 +136,7 @@ def __gnu(q: tuple[bytes, ...], w: Callable[[bytes], int], _=bytearray(1).join) 
             w(b'\n')
     for m in q:
         z = d.get(m)
-        m += b'/' if z is None else b'/%d' % z  # ruff: ignore[redefined-loop-name]
+        m += b'/' if z is None else b'/%d' % z  # ruff: ignore[redefined-for-or-with-target]
         w(AR_FS % (m, len(m), b''))
 
 

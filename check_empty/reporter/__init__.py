@@ -32,7 +32,7 @@ class Reporter(abcdef.ReporterABC):
 
             """
 
-    def report(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+    def report(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
         self,
         z: list[str] | None,
         a: list[str] | None,
