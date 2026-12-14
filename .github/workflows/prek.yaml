@@ -13,7 +13,7 @@ jobs:
       with:
         persist-credentials: false
     - run: brew update && brew install prek
-    - run: prek update
+    - run: prek update --exclude-tag '*-rc*'
     - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
       with:
         assignees: jonathandung

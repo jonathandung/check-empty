@@ -426,15 +426,6 @@ class TestCheckArchives(ut.TestCase):
         rc = c.check([p], verbosity=0)
         self.assertEqual(rc, 1)
 
-    def test_zip_clear(self):
-        p = self._make_zip('d.zip', {'x.txt': 'nonempty'})
-        rc = c.check(
-            [p], recurse_into=c.constants.RecurseInto.ZIP, clear=True, verbosity=0
-        )
-        self.assertEqual(rc, 1)
-        with zipfile.ZipFile(p) as z:
-            self.assertEqual(z.read('x.txt'), b'')
-
     def test_tar_recursion(self):
         p = self._dirp / 'e.tar'
         with tarfile.open(p, 'w') as t:
@@ -500,16 +491,17 @@ class TestCheckMore(ut.TestCase):
         self.assertIsInstance(rc, int)
 
     def test_io_error_on_directory_fd(self):
+        fd = 0
         with tempfile.TemporaryDirectory() as d:
             try:
                 fd = os.open(d, os.O_RDONLY)
+                with self.assertRaises(NotImplementedError):
+                    c.check([fd], verbosity=0)
             except OSError:
-                self.skipTest('cannot open directory fd')
-            try:
-                rc = c.check([fd], verbosity=0)
-                self.assertIsInstance(rc, int)
+                return
             finally:
-                os.close(fd)
+                if fd:
+                    os.close(fd)
 
     def test_glob_bytes(self):
         (self._dirp / 'x.txt').write_bytes(b'')

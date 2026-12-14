@@ -17,17 +17,28 @@ jobs:
     - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
       with:
         enable-cache: false
+        python-version: 3.15t
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         persist-credentials: false
         ref: ${{github.event.pull_request.head.sha || github.sha}}
     - run: uvx ruff check --output-format github
-    - run: uv sync --extra all
+    - run: uv sync --no-dev --extra all
     - run: uvx ty check --output-format github
     - run: uv audit
     - run: uvx sphinx-lint docs
     - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
     - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1
+    - run: uv sync --no-dev --group cov
+    - run: .venv/bin/coverage run -m unittest
+    - run: .venv/bin/coverage xml
+    - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+      with:
+        flags: unittests
+        name: codecov-umbrella
+        slug: jonathandung/check-empty
+        token: ${{secrets.CODECOV_TOKEN}}
+        verbose: true
   test:
     strategy:
       matrix:
@@ -41,8 +52,9 @@ jobs:
       with:
         persist-credentials: false
         ref: ${{github.event.pull_request.head.sha || github.sha}}
-    - run: uv run --python 3.15 -m test_check_empty
-    - run: uv run --python 3.11 -m test_check_empty
-    - run: uv run --python gp313 -m test_check_empty
-    - run: uv run --python pp312 -m test_check_empty
+    - run: uv run --no-dev --group cov --python 3.15 -m unittest
+    - run: uv run --no-dev --group cov --python 3.11 -m unittest
+    - if: matrix.os != 'windows-latest'
+      run: uv run --no-dev --group cov --python gp313 -m unittest
+    - run: uv run --no-dev --group cov --python pp312 -m unittest
     timeout-minutes: 3

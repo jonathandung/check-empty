@@ -6,7 +6,11 @@ This project has used [Semantic Versioning](https://semver.org) starting from v2
 
 ## [4.2]
 
-## [4.2.0] - 2026-12-09; latest
+## [4.2.1] - 2026-12-14; latest
+
+More tests.
+
+## [4.2.0] - 2026-12-09
 
 Added the `globs` argument to `check()`.
 

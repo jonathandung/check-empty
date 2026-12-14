@@ -3,6 +3,8 @@ requires = ["uv_build>=0.13.15"]
 build-backend = "uv_build"
 
 [dependency-groups]
+cov = ["coverage==7.18.0"]
+dev = [{include-group = "cov"}, {include-group = "docs"}, "check-empty[all]==4.2.1"]
 docs = ["furo==2025.12.19", "sphinx==9.2.0", "sphinx-argparse-cli==1.24.2", "sphinx-copybutton==0.5.2", "sphinx-notfound-page==1.1.0"]
 
 [project]
@@ -16,18 +18,25 @@ maintainers = [{name = "Jonathan Dung", email = "jonathandung@yahoo.com"}]
 name = "check-empty"
 readme = "README.md"
 requires-python = ">=3.11"
-version = "4.2.0"
+version = "4.2.1"
 
 [project.optional-dependencies]
 "7z" = ["py7zr==1.1.4"]
 ace = ["acefile==0.6.14"]
-all = ["check-empty[7z,ace,ar,lzh,rar]==4.2.0"]
+all = ["check-empty[7z,ace,ar,lzh,rar]==4.2.1"]
 ar = ["arpy==2.4.0"]
 lzh = ["lhafile==0.3.1"]
 rar = ["rarfile==4.5"]
 
 [project.scripts]
 check-empty = "check_empty.__main__:main"
+
+[tool.coverage.run]
+source = ["check_empty"]
+
+[tool.coverage.report]
+exclude_also = ["raise NotImplementedError", "except (\\()?[A-Za-z,\\s]*(\\))?: raise$", "def __repr__\\(self.*\\):", "cover: off(?s:.)*?cover: on", "def __init_subclass__\\(cls, /, \\*\\*_\\):"]
+show_missing = true
 
 [tool.esbonio.sphinx]
 pythonCommand = "${venv:.venv}"
@@ -95,4 +104,5 @@ module-name = "check_empty"
 module-root = ""
 
 [tool.uv.dependency-groups]
+dev = {requires-python = ">=3.13"}
 docs = {requires-python = ">=3.13"}
